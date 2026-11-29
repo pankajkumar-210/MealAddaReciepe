@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meal Finder — discover recipes, explore cuisines, and find something worth cooking. Powered by Spoonacular.">
+  <meta name="theme-color" content="#C1440E">
+  <meta property="og:title" content="Meal Finder — Recipe Discovery">
+  <meta property="og:description" content="Discover recipes, explore cuisines, and find something worth cooking. Powered by Spoonacular.">
+
+  <title>Meal Finder — Recipe Discovery</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="Meal Finder home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+          <path d="M7 2v20"/>
+          <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
+        </svg>
+        <span>Meal Finder</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#hero">Discover</a>
+        <a href="#categories">Categories</a>
+        <a href="#saved-section">Saved</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="mobile-nav-header">
+        <span class="brand">Meal Finder</span>
+        <button class="mobile-nav-close" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="#hero">Discover</a>
+        <a href="#categories">Categories</a>
+        <a href="#saved-section">Saved</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero ===== -->
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <h1>Find something<br>worth cooking</h1>
+        <p class="hero-subtitle">Explore thousands of recipes — search by name, ingredient, or just surprise yourself.</p>
+
+        <form id="search-form" class="hero-search" role="search" aria-label="Recipe search">
+          <div class="search-field">
+            <input type="text" id="search-input" placeholder="Search recipes…" aria-label="Search recipes" autocomplete="off">
+            <button type="submit" class="btn btn-search" aria-label="Search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </button>
+          </div>
+          <button type="button" id="random-btn" class="btn btn-random">Surprise me</button>
+        </form>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80"
+             alt="Fresh ingredients artfully arranged on a cutting board"
+             loading="eager"
+             width="600" height="450">
+      </div>
+    </section>
+
+    <!-- ===== Categories ===== -->
+    <section id="categories" class="categories">
+      <div class="container">
+        <h2>Browse by category</h2>
+        <div class="category-buttons" role="group" aria-label="Recipe categories">
+          <button class="btn btn-category" data-query="quick" data-time="20">Quick Meals</button>
+          <button class="btn btn-category" data-query="vegetarian" data-diet="vegetarian">Vegetarian</button>
+          <button class="btn btn-category" data-query="indian" data-cuisine="indian">Indian</button>
+          <button class="btn btn-category" data-query="high protein" data-diet="high-protein">High Protein</button>
+          <button class="btn btn-category" data-query="breakfast" data-type="breakfast">Breakfast</button>
+          <button class="btn btn-category" data-query="dessert" data-type="dessert">Dessert</button>
+          <button class="btn btn-category" data-query="healthy" data-diet="whole30">Healthy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Results ===== -->
+    <section id="results" class="results">
+      <div class="container">
+        <div id="result-heading" class="result-heading" aria-live="polite"></div>
+        <div id="meals" class="meals-grid" role="list" aria-label="Recipe results"></div>
+        <div id="status-area" class="status-area" aria-live="polite" role="status"></div>
+      </div>
+    </section>
+
+    <!-- ===== Saved Recipes ===== -->
+    <section id="saved-section" class="saved-section">
+      <div class="container">
+        <h2>Saved recipes</h2>
+        <p class="saved-empty" id="saved-empty">No saved recipes yet. Click the bookmark icon on any recipe to save it.</p>
+        <div id="saved-meals" class="meals-grid" role="list" aria-label="Saved recipes"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Recipe Detail Modal ===== -->
+  <dialog id="recipe-modal" class="recipe-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Close recipe details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div id="recipe-detail" class="recipe-detail"></div>
+    </div>
+  </dialog>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Meal Finder</div>
+        <p>Discover recipes worth cooking.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#hero">Discover</a>
+        <a href="#categories">Categories</a>
+        <a href="#saved-section">Saved</a>
+      </nav>
+      <div class="footer-credits">
+        <p>Powered by <a href="https://spoonacular.com" target="_blank" rel="noopener">Spoonacular API</a></p>
+        <p>&copy; 2026 Meal Finder</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
